@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory & Stock Control</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>JD Solutions Admin</h3>
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="farmers.html">Farmer Control Panel</a></li>
+      <li><a href="buyers.html">Buyer Control Panel</a></li>
+      <li><a href="inventory.html" class="active">Inventory & Stock</a></li>
+      <li><a href="price.html">Price & Prediction</a></li>
+      <li><a href="weather.html">Weather & Alerts</a></li>
+      <li><a href="reports.html">Reports & Analytics</a></li>
+      <li><a href="users.html">User & Role Management</a></li>
+      <li><a href="logs.html">Logs & Audit Trail</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>Inventory & Stock Control</h1>
+
+    <!-- INVENTORY TABLE -->
+    <table>
+      <tr>
+        <th>Crop</th>
+        <th>Total Stock</th>
+        <th>Reserved</th>
+        <th>Available</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>Wheat</td>
+        <td>2000 Kg</td>
+        <td>500 Kg</td>
+        <td>1500 Kg</td>
+        <td><span class="status active">Active</span></td>
+      </tr>
+      <tr>
+        <td>Onion</td>
+        <td>1200 Kg</td>
+        <td>300 Kg</td>
+        <td>900 Kg</td>
+        <td><span class="status paused">Paused</span></td>
+      </tr>
+      <tr>
+        <td>Tomato</td>
+        <td>500 Kg</td>
+        <td>200 Kg</td>
+        <td>100 Kg</td>
+        <td><span class="status low">Low Stock</span></td>
+      </tr>
+      <tr>
+        <td>Jowar</td>
+        <td>1600 Kg</td>
+        <td>700 Kg</td>
+        <td>900 Kg</td>
+        <td><span class="status active">Active</span></td>
+      </tr>
+    </table>
+
+    <!-- ANALYTICS SECTION -->
+    <h2>Inventory Analytics (Admin View)</h2>
+
+    <div class="charts-container">
+
+      <!-- Bar Chart -->
+      <div class="chart-box">
+        <h3>Available Stock (Kg)</h3>
+        <canvas id="stockChart"></canvas>
+      </div>
+
+      <!-- Pie Chart -->
+      <div class="chart-box">
+        <h3>Stock Status Distribution</h3>
+        <canvas id="statusChart"></canvas>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- CHART SCRIPT -->
+<script>
+/* Bar Chart – Available Stock */
+new Chart(document.getElementById("stockChart"), {
+  type: "bar",
+  data: {
+    labels: ["Wheat", "Onion", "Tomato", "Jowar"],
+    datasets: [{
+      label: "Available Quantity (Kg)",
+      data: [1500, 900, 100, 900]
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } }
+  }
+});
+
+/* Pie Chart – Stock Status */
+new Chart(document.getElementById("statusChart"), {
+  type: "pie",
+  data: {
+    labels: ["Active", "Paused", "Low Stock"],
+    datasets: [{
+      data: [2, 1, 1]
+    }]
+  },
+  options: { responsive: true }
+});
+</script>
+
+</body>
+</html>

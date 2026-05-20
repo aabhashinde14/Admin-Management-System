@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logs & Audit Trail</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>JD Solutions Admin</h3>
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="farmers.html">Farmer Control Panel</a></li>
+      <li><a href="buyers.html">Buyer Control Panel</a></li>
+      <li><a href="inventory.html">Inventory & Stock</a></li>
+      <li><a href="price.html">Price & Prediction</a></li>
+      <li><a href="weather.html">Weather & Alerts</a></li>
+      <li><a href="reports.html">Reports & Analytics</a></li>
+      <li><a href="users.html">User & Role Management</a></li>
+      <li><a href="logs.html" class="active">Logs & Audit Trail</a></li>
+      <li><a href="Admin.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <h1>Logs & Audit Trail</h1>
+    <p class="audit-note">
+      This section maintains a complete history of all actions for system transparency and accountability.
+    </p>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <input type="text" placeholder="Search by user / action / module">
+      <select>
+        <option>All Users</option>
+        <option>Admin</option>
+        <option>Farmer</option>
+        <option>Buyer</option>
+      </select>
+      <select>
+        <option>All Modules</option>
+        <option>Farmer Control</option>
+        <option>Inventory</option>
+        <option>Price Control</option>
+      </select>
+    </div>
+
+    <!-- ADMIN ACTIONS -->
+    <div class="section-title">Admin Actions</div>
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>User</th>
+        <th>Action</th>
+        <th>Module</th>
+        <th>Type</th>
+      </tr>
+      <tr>
+        <td>12-01-2026</td>
+        <td>Admin01</td>
+        <td><span class="action approve">Approved Sell Request</span></td>
+        <td>Farmer Control</td>
+        <td><span class="badge admin">Admin</span></td>
+      </tr>
+      <tr>
+        <td>13-01-2026</td>
+        <td>Admin01</td>
+        <td><span class="action update">Updated Crop Price</span></td>
+        <td>Price Control</td>
+        <td><span class="badge admin">Admin</span></td>
+      </tr>
+    </table>
+
+    <!-- FARMER ACTIONS -->
+    <div class="section-title">Farmer Actions</div>
+    <table>
+  <tr>
+    <th>Date</th>
+    <th>User</th>
+    <th>Action</th>
+    <th>Module</th>
+    <th>Status</th>
+    <th>Control</th>
+  </tr>
+
+  <tr>
+    <td>12-01-2026</td>
+    <td>Admin01</td>
+    <td>Approved Sell Request</td>
+    <td>Farmer Control</td>
+    <td class="status-text active">Active</td>
+    <td>
+      <button class="toggle-btn" onclick="toggleLog(this)">Deactivate</button>
+    </td>
+  </tr>
+
+  <tr>
+    <td>13-01-2026</td>
+    <td>Admin01</td>
+    <td>Updated Crop Price</td>
+    <td>Price Control</td>
+    <td class="status-text inactive">Inactive</td>
+    <td>
+      <button class="toggle-btn" onclick="toggleLog(this)">Activate</button>
+    </td>
+  </tr>
+</table>
+</div>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>

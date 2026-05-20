@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmer Control Panel</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>JD Solutions Admin</h3>
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="farmers.html" class="active">Farmer Control Panel</a></li>
+      <li><a href="buyers.html">Buyer Control Panel</a></li>
+      <li><a href="inventory.html">Inventory & Stock</a></li>
+      <li><a href="price.html">Price & Prediction</a></li>
+      <li><a href="weather.html">Weather & Alerts</a></li>
+      <li><a href="reports.html">Reports & Analytics</a></li>
+      <li><a href="users.html">User & Role Management</a></li>
+      <li><a href="logs.html">Logs & Audit Trail</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-box">
+
+    <h1>Admin Farmer Control Panel</h1>
+
+    <div class="summary-cards">
+  <div class="card">
+    <h3>Total Farmers</h3>
+    <p id="farmerCount">120</p>
+  </div>
+  <div class="card">
+    <h3>Total Buyers</h3>
+    <p>500</p>
+  </div>
+  <div class="card">
+    <h3>Active Sell Requests</h3>
+    <p id="sellCount">250</p>
+  </div>
+  <div class="card">
+    <h3>Active Buyer Orders</h3>
+    <p>350</p>
+  </div>
+</div>
+
+
+    <!-- FARMER LIST -->
+    <h2>Farmer List & Location</h2>
+    <table>
+      <tr><th>Farmer ID</th><th>Name</th><th>Location</th></tr>
+      <tr><td>F001</td><td>Ramesh Patil</td><td>Nashik</td></tr>
+      <tr><td>F002</td><td>Suresh Kale</td><td>Pune</td></tr>
+      <tr><td>F003</td><td>Paresh Jadhav</td><td>Palghar</td></tr>
+      <tr><td>F004</td><td>Suraj Kale</td><td>Satara</td></tr>
+      <tr><td>F005</td><td>Suremesh Katale</td><td>Solaour</td></tr>
+    </table>
+
+    <!-- CROPS SUBMITTED -->
+    <h2>Crops Submitted</h2>
+    <table>
+      <tr><th>Farmer ID</th><th>Crop</th><th>Quantity</th><th>Expected Price</th></tr>
+      <tr><td>F001</td><td>Wheat</td><td>500 Kg</td><td>2200</td></tr>
+      <tr><td>F002</td><td>Onion</td><td>300 Kg</td><td>1800</td></tr>
+      <tr><td>F003</td><td>Rice</td><td>400Kg</td><td>3200</td></tr>
+      <tr><td>F004</td><td>Jowar</td><td>200 Kg</td><td>2500</td></tr>
+      <tr><td>F005</td><td>Garlic</td><td>100 Kg</td><td>500</td></tr>
+    </table>
+
+    <!-- SELL REQUESTS -->
+    <h2>Sell Requests (Admin Action)</h2>
+    <table>
+      <tr>
+        <th>Request ID</th>
+        <th>Farmer ID</th>
+        <th>Crop</th>
+        <th>Quantity</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>S101</td>
+        <td>F001</td>
+        <td>Wheat</td>
+        <td>500 Kg</td>
+        <td>
+          <button class="approve-btn" onclick="approveRequest(this)">Approve</button>
+          <button class="reject-btn" onclick="rejectRequest(this)">Reject</button>
+        </td>
+      </tr>
+      <tr>
+        <td>S102</td>
+        <td>F002</td>
+        <td>Onion</td>
+        <td>300 Kg</td>
+        <td>
+          <button class="approve-btn" onclick="approveRequest(this)">Approve</button>
+          <button class="reject-btn" onclick="rejectRequest(this)">Reject</button>
+        </td>
+      </tr>
+    </table>
+
+    <!-- SELLING HISTORY -->
+    <h2>Farmer Selling History</h2>
+    <table>
+      <tr><th>Farmer ID</th><th>Crop</th><th>Quantity Sold</th><th>Price</th><th>Date</th></tr>
+      <tr><td>F001</td><td>Rice</td><td>400 Kg</td><td>2000</td><td>12-01-2026</td></tr>
+      <tr><td>F002</td><td>Potato</td><td>350 Kg</td><td>1500</td><td>05-01-2026</td></tr>
+    </table>
+
+    <!-- CHARTS -->
+    <h2>Farmer Analytics (Admin View)</h2>
+
+    <div class="charts-container">
+      <div class="chart-box">
+        <h3>Crop Quantity Submitted</h3>
+        <canvas id="cropChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Sell Request Status</h3>
+        <canvas id="requestChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Monthly Selling History</h3>
+        <canvas id="historyChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS FILE -->
+<script src="script.js"></script>
+</body>
+</html>

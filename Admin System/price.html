@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Price & Prediction Control</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>JD Solutions Admin</h3>
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="farmers.html">Farmer Control Panel</a></li>
+      <li><a href="buyers.html">Buyer Control Panel</a></li>
+      <li><a href="inventory.html">Inventory & Stock</a></li>
+      <li><a href="price.html" class="active">Price & Prediction</a></li>
+      <li><a href="weather.html">Weather & Alerts</a></li>
+      <li><a href="reports.html">Reports & Analytics</a></li>
+      <li><a href="users.html">User & Role Management</a></li>
+      <li><a href="logs.html">Logs & Audit Trail</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>Crop Price & Prediction</h1>
+
+    <!-- PRICE TABLE -->
+    <table>
+      <tr>
+        <th>Crop</th>
+        <th>Current Price (₹)</th>
+        <th>Prediction</th>
+        <th>Weather Impact</th>
+      </tr>
+      <tr>
+        <td>Wheat</td>
+        <td>2200</td>
+        <td class="up">↑ Rising</td>
+        <td>Low Rainfall</td>
+      </tr>
+      <tr>
+        <td>Onion</td>
+        <td>1800</td>
+        <td class="down">↓ Falling</td>
+        <td>Excess Rain</td>
+      </tr>
+      <tr>
+        <td>Rice</td>
+        <td>2500</td>
+        <td class="up">↑ Rising</td>
+        <td>Normal Weather</td>
+      </tr>
+    </table>
+
+    <!-- ANALYTICS -->
+    <h2>Price Analytics & Prediction</h2>
+
+    <div class="charts-container">
+
+      <!-- Line Chart -->
+      <div class="chart-box">
+        <h3>Price Trend (Last 5 Days)</h3>
+        <canvas id="priceTrend"></canvas>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="chart-box">
+        <h3>Current Crop Prices</h3>
+        <canvas id="priceBar"></canvas>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CHART SCRIPT -->
+<script>
+/* Line Chart – Price Trend */
+new Chart(document.getElementById("priceTrend"), {
+  type: "line",
+  data: {
+    labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5"],
+    datasets: [
+      {
+        label: "Wheat",
+        data: [2100, 2150, 2180, 2200, 2250],
+        tension: 0.4
+      },
+      {
+        label: "Onion",
+        data: [2000, 1950, 1900, 1850, 1800],
+        tension: 0.4
+      }
+    ]
+  },
+  options: {
+    responsive: true
+  }
+});
+
+/* Bar Chart – Current Prices */
+new Chart(document.getElementById("priceBar"), {
+  type: "bar",
+  data: {
+    labels: ["Wheat", "Onion", "Rice"],
+    datasets: [{
+      label: "Price (₹)",
+      data: [2200, 1800, 2500]
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+
+</body>
+</html>

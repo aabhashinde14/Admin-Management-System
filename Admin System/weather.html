@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather & Alert Control</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>JD Solutions Admin</h3>
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="farmers.html">Farmer Control Panel</a></li>
+      <li><a href="buyers.html">Buyer Control Panel</a></li>
+      <li><a href="inventory.html">Inventory & Stock</a></li>
+      <li><a href="price.html">Price & Prediction</a></li>
+      <li><a href="weather.html" class="active">Weather & Alerts</a></li>
+      <li><a href="reports.html">Reports & Analytics</a></li>
+      <li><a href="users.html">User & Role Management</a></li>
+      <li><a href="logs.html">Logs & Audit Trail</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>Weather & Alert Control</h1>
+    <p>Monitor current weather conditions and manage alerts for all districts.</p>
+
+    <!-- Weather Cards -->
+    <div class="weather-cards">
+      <div class="weather-card">
+        <h3>Satara</h3>
+        <p>Weather: Sunny ☀️</p>
+        <p>Temperature: 32°C</p>
+        <p>Humidity: 45%</p>
+        <p>Rainfall: 10mm</p>
+        <p class="low">Alert Level: Low</p>
+        <div class="card-buttons">
+          <button class="alert-btn">Trigger Alert</button>
+          <button class="pause-btn">Pause Procurement</button>
+        </div>
+      </div>
+
+      <div class="weather-card">
+        <h3>Nashik</h3>
+        <p>Weather: Storm ⛈️</p>
+        <p>Temperature: 28°C</p>
+        <p>Humidity: 85%</p>
+        <p>Rainfall: 50 mm</p>
+        <p class="high">Alert Level: High</p>
+        <div class="card-buttons">
+          <button class="alert-btn">Trigger Alert</button>
+          <button class="pause-btn">Pause Procurement</button>
+        </div>
+      </div>
+
+      <div class="weather-card">
+        <h3>Solapur</h3>
+        <p>Weather: Cloudy ☁️</p>
+        <p>Temperature: 25°C</p>
+        <p>Humidity: 60%</p>
+        <p>Rainfall: 5 mm</p>
+        <p class="medium">Alert Level: High</p>
+        <div class="card-buttons">
+          <button class="alert-btn">Trigger Alert</button>
+          <button class="pause-btn">Pause Procurement</button>
+        </div>
+      </div>
+
+      
+
+      <div class="weather-card">
+        <h3>Beed</h3>
+        <p>Weather: Storm ⛈️</p>
+        <p>Temperature: 28°C</p>
+        <p>Humidity: 85%</p>
+        <p>Rainfall: 50 mm</p>
+        <p class="high">Alert Level: Medium</p>
+        <div class="card-buttons">
+          <button class="alert-btn">Trigger Alert</button>
+          <button class="pause-btn">Pause Procurement</button>
+        </div>
+      </div>
+      <div class="weather-card">
+        <h3>Amaravati</h3>
+        <p>Weather: Storm ⛈️</p>
+        <p>Temperature: 28°C</p>
+        <p>Humidity: 85%</p>
+        <p>Rainfall: 50 mm</p>
+        <p class="high">Alert Level: Low</p>
+        <div class="card-buttons">
+          <button class="alert-btn">Trigger Alert</button>
+          <button class="pause-btn">Pause Procurement</button>
+        </div>
+      </div>
+
+    <!-- Pie Chart -->
+    <div class="chart-container">
+      <h2>District Alert Levels</h2>
+      <canvas id="alertPieChart" width="400" height="400"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // Button actions
+  const alertButtons = document.querySelectorAll('.alert-btn');
+  const pauseButtons = document.querySelectorAll('.pause-btn');
+
+  alertButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert('System-wide alert triggered!');
+    });
+  });
+
+  pauseButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert('Procurement paused for this district!');
+    });
+  });
+
+  // Pie Chart Data
+  
+  const ctx = document.getElementById('alertPieChart').getContext('2d');
+  const alertPieChart = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Low', 'Medium', 'High'],
+      datasets: [{
+        label: 'District Alert Levels',
+        data: [2, 1, 2], // District 1=Low, District3=Medium, District2&4=High
+        backgroundColor: ['#2ecc71', '#f39c12', '#e74c3c'],
+        borderColor: '#fff',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+        },
+        title: {
+          display: true,
+          text: 'Alert Level Distribution Across Districts'
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

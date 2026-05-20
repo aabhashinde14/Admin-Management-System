@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <h3>JD Solutions Admin</h3>
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="farmers.html">Farmer Control Panel</a></li>
+      <li><a href="buyers.html">Buyer Control Panel</a></li>
+      <li><a href="inventory.html">Inventory & Stock</a></li>
+      <li><a href="price.html">Price & Prediction</a></li>
+      <li><a href="weather.html">Weather & Alerts</a></li>
+      <li><a href="reports.html">Reports & Analytics</a></li>
+      <li><a href="users.html">User & Role Management</a></li>
+      <li><a href="logs.html">Logs & Audit Trail</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>System Overview</h1>
+    <div class="cards-container">
+      <div class="card">
+        <h2>Total Farmers</h2>
+        <p id="totalFarmers">120</p>
+      </div>
+      <div class="card">
+        <h2>Total Buyers</h2>
+        <p id="totalBuyers">45</p>
+      </div>
+      <div class="card">
+        <h2>Active Sell Requests</h2>
+        <p id="activeSellRequests">30</p>
+      </div>
+      <div class="card">
+        <h2>Active Buyer Orders</h2>
+        <p id="activeBuyerOrders">25</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>

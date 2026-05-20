@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User & Role Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>JD Solutions Admin</h3>
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="farmers.html">Farmer Control Panel</a></li>
+      <li><a href="buyers.html">Buyer Control Panel</a></li>
+      <li><a href="inventory.html">Inventory & Stock</a></li>
+      <li><a href="price.html">Price & Prediction</a></li>
+      <li><a href="weather.html">Weather & Alerts</a></li>
+      <li><a href="reports.html">Reports & Analytics</a></li>
+      <li><a href="users.html" class="active">User & Role Management</a></li>
+      <li><a href="logs.html">Logs & Audit Trail</a></li>
+      <li><a href="index.html" id="logoutLink">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>User & Role Management</h1>
+
+    <!-- Add User -->
+    <div class="add-user">
+      <input type="text" id="newUserName" placeholder="Enter username">
+      <select id="newUserRole">
+        <option value="Admin">Admin</option>
+        <option value="Farmer">Farmer</option>
+        <option value="Buyer">Buyer</option>
+      </select>
+      <button id="addUserBtn">Add User</button>
+    </div>
+
+    <!-- Search User -->
+    <div class="search-user">
+      <input type="text" id="searchUser" placeholder="Search users...">
+    </div>
+
+    <!-- Users Table -->
+    <table id="usersTable">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Admin1</td><td>Admin</td><td class="status">Active</td>
+          <td><button class="toggle-btn active-btn">Deactivate</button></td>
+        </tr>
+        <tr>
+          <td>Farmer1</td><td>Farmer</td><td class="status">Active</td>
+          <td><button class="toggle-btn active-btn">Deactivate</button></td>
+        </tr>
+        <tr>
+          <td>Buyer1</td><td>Buyer</td><td class="status">Inactive</td>
+          <td><button class="toggle-btn inactive-btn">Activate</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
